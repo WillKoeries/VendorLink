@@ -1,9 +1,12 @@
 # VendorLink frontend
 
-Plain HTML, CSS and JavaScript: no framework and no build step.
-The site currently runs in **demo mode** on sample data, and is set up so Supabase can be connected later without redesigning any page.
+> This is the retired HTML/CSS/JavaScript client, retained as a migration reference. The active frontend is `frontend-vue/`; see the root README or `frontend-vue/README.md` for current setup and deployment instructions.
+
+The documentation below describes the former demo implementation and is not a guide to the live Vue application.
 
 ## Running it
+
+This legacy client is not included in the production Docker image. Use `frontend-vue/` instead.
 
 1. Open the `Frontend` folder in VS Code.
 2. Right-click `index.html` and choose **Open with Live Server**.

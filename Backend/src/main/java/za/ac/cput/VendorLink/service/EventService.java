@@ -120,25 +120,12 @@ public class EventService {
                 if (availableStalls <= 0) {
                         event.setStatus(EventStatus.CLOSED);
                 } else if (request.getStatus() != null) {
-                        validateStatusTransition(event.getStatus(), request.getStatus());
+                        event.getStatus().validateTransitionTo(request.getStatus());
                         event.setStatus(request.getStatus());
                 }
 
                 Event updated = eventRepository.save(event);
                 return Helper.toEventResponse(updated);
-        }
-
-        private static void validateStatusTransition(EventStatus current, EventStatus requested) {
-                if (current == requested) return;
-                if (current == EventStatus.CANCELLED || current == EventStatus.COMPLETED) {
-                        throw new IllegalStateException("A " + current + " event cannot be reopened or changed");
-                }
-                if (requested == EventStatus.COMPLETED && current != EventStatus.CLOSED) {
-                        throw new IllegalStateException("Only closed events can be marked completed");
-                }
-                if (requested == EventStatus.OPEN && current != EventStatus.DRAFT && current != EventStatus.CLOSED) {
-                        throw new IllegalStateException("Only draft or closed events can be opened");
-                }
         }
 
         @Transactional

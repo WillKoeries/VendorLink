@@ -53,7 +53,19 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/images/**",
                                 "/uploads/**",
-                                "/favicon.ico"
+                                "/assets/**",
+                                "/favicon.ico",
+                                "/favicon.svg",
+                                "/icons.svg",
+                                "/browse",
+                                "/pricing",
+                                "/about",
+                                "/login",
+                                "/register",
+                                "/payment-status",
+                                "/vendor-dashboard",
+                                "/organizer-dashboard",
+                                "/event/*"
                         ).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()

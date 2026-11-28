@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: #2563eb;
+        --navy: #0f172a;
+    }
+
+    html, body {
+        @apply min-h-screen bg-slate-50 text-slate-700 font-sans antialiased;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Typography Polish */
+    h1, h2, h3, h4, h5, h6 {
+        @apply text-navy tracking-tight;
+    }
+}
+
+@layer components {
+    /* Reusable global button resets */
+    .btn {
+        @apply inline-flex items-center justify-center font-bold transition-[transform,opacity,box-shadow,background-color,color] duration-300 outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    /* Custom Scrollbar for sleek UI elements (like modals) */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        @apply bg-slate-300 rounded-full;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        @apply bg-slate-400;
+    }
+}
+
+/* Headless UI Vue Transition Classes for Dropdowns */
+.fade-enter-active, .fade-leave-active {
+    transition: opacity 0.25s ease;
+}
+
+.fade-enter-from, .fade-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
