@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vendorlink-web
+    runtime: docker
+    plan: free
+    rootDir: .
+    dockerfilePath: ./Backend/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SUPABASE_DB_PASSWORD
+        sync: false

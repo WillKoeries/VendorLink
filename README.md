@@ -141,7 +141,9 @@ docker build -f Backend/Dockerfile -t vendorlink .
 docker run --env-file Backend/.env -p 8080:8080 vendorlink
 ```
 
-For Render, use the repository root as the Docker build context and `Backend/Dockerfile` as the Dockerfile path. Legacy `Frontend/` source is not included in the production image.
+For Render, `render.yaml` defines a Docker web service with the repository root as its root directory and build context, and `Backend/Dockerfile` as its Dockerfile. This is required because the Dockerfile copies files from both `Backend/` and `frontend-vue/`. The Blueprint generates a persistent `JWT_SECRET`; provide `SUPABASE_DB_PASSWORD` when prompted. Legacy `Frontend/` source is not included in the production image.
+
+If the Render service already exists and is not managed by this Blueprint, update its settings instead of creating a duplicate service: leave **Root Directory** empty (repository root), set **Dockerfile Path** to `Backend/Dockerfile`, and set **Docker Context** to `.`. Also set a stable `JWT_SECRET` (at least 32 bytes) and `SUPABASE_DB_PASSWORD` in the service's environment. Keep PayFast credentials in Render environment variables when enabling production checkout; never commit them to the repository.
 
 ---
 
