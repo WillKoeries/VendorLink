@@ -199,7 +199,7 @@ public class ApplicationService {
         }
 
         ApplicationStatus previous = application.getStatus();
-        if (previous != ApplicationStatus.PENDING && previous != ApplicationStatus.APPROVED) {
+        if (!previous.vendorMayWithdraw()) {
             throw new IllegalStateException("Only pending or approved applications can be withdrawn");
         }
         if (previous == ApplicationStatus.APPROVED) {

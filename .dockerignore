@@ -1,0 +1,10 @@
+.git
+.idea
+.venv_packages
+**/node_modules
+**/target
+**/dist
+**/.DS_Store
+Backend/.env
+Backend/uploads
+uploads

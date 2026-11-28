@@ -14,6 +14,7 @@ import za.ac.cput.VendorLink.repository.ApplicationRepository;
 import za.ac.cput.VendorLink.repository.EventRepository;
 import za.ac.cput.VendorLink.repository.UserRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -137,6 +138,77 @@ public class ApplicationServiceTest {
                 .isInstanceOf(UnauthorizedAccessException.class);
 
         verify(eventRepository, never()).claimStall(any());
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("cancelApplication: approved paid application should release stall and request refund")
+    void cancelApplication_shouldRequestRefundForPaidApplication() {
+        application.setStatus(ApplicationStatus.APPROVED);
+        application.setPaymentStatus(ApplicationPaymentStatus.PAID);
+        application.setPaymentAmount(new BigDecimal("99.00"));
+        application.setMerchantPaymentId("payment-500");
+        event.setStatus(EventStatus.CLOSED);
+        when(applicationRepository.findByIdForUpdate(500L)).thenReturn(Optional.of(application));
+        when(applicationRepository.save(any(Application.class))).thenAnswer(i -> i.getArgument(0));
+
+        applicationService.cancelApplication(500L, vendor.getId());
+
+        assertThat(application.getStatus()).isEqualTo(ApplicationStatus.CANCELLED);
+        assertThat(application.getPaymentStatus()).isEqualTo(ApplicationPaymentStatus.REFUND_PENDING);
+        assertThat(application.getMerchantPaymentId()).isEqualTo("payment-500");
+        verify(eventRepository).releaseStall(100L);
+        verify(eventRepository).reopenIfSpace(100L, EventStatus.CLOSED, EventStatus.OPEN);
+        verify(applicationRepository).save(application);
+        verify(notificationService).createNotification(eq(vendor), eq("Application cancelled"), anyString(), eq("APPLICATION_CANCELLED"), eq(500L));
+        verify(notificationService).createNotification(eq(organizer), eq("Stall fee refund required"), anyString(), eq("APPLICATION_REFUND_REQUESTED"), eq(500L));
+    }
+
+    @Test
+    @DisplayName("cancelApplication: approved pending payment should retain reference for refund reconciliation")
+    void cancelApplication_shouldRequestRefundForPendingPayment() {
+        application.setStatus(ApplicationStatus.APPROVED);
+        application.setPaymentStatus(ApplicationPaymentStatus.PENDING);
+        application.setPaymentAmount(new BigDecimal("99.00"));
+        application.setMerchantPaymentId("payment-500");
+        event.setStatus(EventStatus.CLOSED);
+        when(applicationRepository.findByIdForUpdate(500L)).thenReturn(Optional.of(application));
+        when(applicationRepository.save(any(Application.class))).thenAnswer(i -> i.getArgument(0));
+
+        applicationService.cancelApplication(500L, vendor.getId());
+
+        assertThat(application.getStatus()).isEqualTo(ApplicationStatus.CANCELLED);
+        assertThat(application.getPaymentStatus()).isEqualTo(ApplicationPaymentStatus.REFUND_PENDING);
+        assertThat(application.getMerchantPaymentId()).isEqualTo("payment-500");
+        verify(eventRepository).releaseStall(100L);
+        verify(eventRepository).reopenIfSpace(100L, EventStatus.CLOSED, EventStatus.OPEN);
+        verify(applicationRepository).save(application);
+        verify(notificationService).createNotification(eq(vendor), eq("Application cancelled"), anyString(), eq("APPLICATION_CANCELLED"), eq(500L));
+        verify(notificationService).createNotification(eq(organizer), eq("Stall fee refund required"), anyString(), eq("APPLICATION_REFUND_REQUESTED"), eq(500L));
+    }
+
+    @Test
+    @DisplayName("cancelApplication: rejected application should have no side effects")
+    void cancelApplication_shouldRejectRejectedApplicationWithoutSideEffects() {
+        application.setStatus(ApplicationStatus.REJECTED);
+        when(applicationRepository.findByIdForUpdate(500L)).thenReturn(Optional.of(application));
+
+        assertThatThrownBy(() -> applicationService.cancelApplication(500L, vendor.getId()))
+                .isInstanceOf(IllegalStateException.class);
+
+        verifyNoInteractions(eventRepository, notificationService);
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("cancelApplication: caller who does not own application should have no side effects")
+    void cancelApplication_shouldRejectNonOwnerWithoutSideEffects() {
+        when(applicationRepository.findByIdForUpdate(500L)).thenReturn(Optional.of(application));
+
+        assertThatThrownBy(() -> applicationService.cancelApplication(500L, 999L))
+                .isInstanceOf(UnauthorizedAccessException.class);
+
+        verifyNoInteractions(eventRepository, notificationService);
         verify(applicationRepository, never()).save(any());
     }
 }

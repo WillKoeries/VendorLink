@@ -1,8 +1,7 @@
 package za.ac.cput.VendorLink.service;
 
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,10 +27,10 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PayFastSubscriptionService implements PaymentGateway {
-    private static final Logger log = LoggerFactory.getLogger(PayFastSubscriptionService.class);
     private static final BigDecimal TOLERANCE = new BigDecimal("0.01");
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
     private static final List<String> PAYFAST_HOSTS = List.of(

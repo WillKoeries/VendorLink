@@ -1,19 +1,52 @@
 package za.ac.cput.VendorLink.domain;
 
-import java.util.EnumSet;
-import java.util.Map;
-import java.util.Set;
-
 public enum ApplicationStatus {
-    PENDING, APPROVED, REJECTED, CANCELLED;
+    PENDING {
+        @Override
+        public boolean organizerMayMoveTo(ApplicationStatus next) {
+            return next == APPROVED || next == REJECTED;
+        }
 
-    private static final Map<ApplicationStatus, Set<ApplicationStatus>> ORGANIZER_MOVES = Map.of(
-            PENDING,   EnumSet.of(APPROVED, REJECTED),
-            APPROVED,  EnumSet.of(REJECTED),
-            REJECTED,  EnumSet.of(APPROVED),
-            CANCELLED, EnumSet.noneOf(ApplicationStatus.class));
+        @Override
+        public boolean vendorMayWithdraw() {
+            return true;
+        }
+    },
+    APPROVED {
+        @Override
+        public boolean organizerMayMoveTo(ApplicationStatus next) {
+            return next == REJECTED;
+        }
 
-    public boolean organizerMayMoveTo(ApplicationStatus next) {
-        return ORGANIZER_MOVES.get(this).contains(next);
-    }
+        @Override
+        public boolean vendorMayWithdraw() {
+            return true;
+        }
+    },
+    REJECTED {
+        @Override
+        public boolean organizerMayMoveTo(ApplicationStatus next) {
+            return next == APPROVED;
+        }
+
+        @Override
+        public boolean vendorMayWithdraw() {
+            return false;
+        }
+    },
+    CANCELLED {
+        @Override
+        public boolean organizerMayMoveTo(ApplicationStatus next) {
+            return false;
+        }
+
+        @Override
+        public boolean vendorMayWithdraw() {
+            return false;
+        }
+    };
+
+    public abstract boolean organizerMayMoveTo(ApplicationStatus next);
+
+    public abstract boolean vendorMayWithdraw();
 }
