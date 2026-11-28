@@ -5,6 +5,7 @@ import api from '@/services/api'
 import {ElMessage} from 'element-plus'
 import {useAuth} from '@/composables/useAuth'
 import {animateEntrance, MOTION_STAGGER, useGsapContext} from '@/composables/useMotion'
+import fallbackImage from '@/assets/hero.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -84,7 +85,7 @@ const applyForStall = async () => {
       <div class="grid gap-8 md:grid-cols-3">
         <div data-detail-main class="space-y-6 md:col-span-2">
           <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
-            <img :src="event.bannerImageUrl || '/images/marketplace-fallback.jpg'" :alt="event.title" class="h-80 w-full object-cover">
+             <img :src="event.bannerImageUrl || fallbackImage" :alt="event.title" class="h-80 w-full object-cover">
             <div class="p-8">
               <span class="rounded-full bg-primary-light px-3 py-1 text-xs font-bold uppercase text-primary">{{ event.categoryName || 'Market' }}</span>
               <h1 class="mt-4 text-4xl font-extrabold text-navy">{{ event.title }}</h1>

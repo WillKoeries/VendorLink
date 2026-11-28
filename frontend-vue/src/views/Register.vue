@@ -1,12 +1,13 @@
 <script setup>
 import {ref} from 'vue'
-import {useRouter} from 'vue-router'
+import {useRoute, useRouter} from 'vue-router'
 import SmoothInput from '@/components/ui/SmoothInput.vue'
 import api from '@/services/api'
 import {ElMessage} from 'element-plus'
 
 const router = useRouter()
-const role = ref('VENDOR')
+const route = useRoute()
+const role = ref(route.query.role === 'ORGANIZER' ? 'ORGANIZER' : 'VENDOR')
 const name = ref('')
 const businessName = ref('')
 const email = ref('')

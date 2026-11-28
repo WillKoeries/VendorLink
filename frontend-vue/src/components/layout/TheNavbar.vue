@@ -9,7 +9,7 @@ const isMobileMenuOpen = ref(false)
 const router = useRouter()
 const {user, isAuthenticated, logout} = useAuth()
 
-const dashboardRoute = computed(() => user.value?.role === 'ORGANIZER' ? '/organizer-dashboard' : '/vendor-dashboard')
+const dashboardRoute = computed(() => user.value?.role === 'VENDOR' ? '/vendor-dashboard' : '/organizer-dashboard')
 
 // Reactively track window scroll position
 const {y} = useWindowScroll()

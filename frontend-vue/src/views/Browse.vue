@@ -3,6 +3,7 @@ import {nextTick, onMounted, ref, watch} from 'vue'
 import {useRouter} from 'vue-router'
 import api from '@/services/api'
 import {ElMessage} from 'element-plus'
+import fallbackImage from '@/assets/hero.png'
 import {animateEntrance, revealStaggered, useGsapContext} from '@/composables/useMotion'
 
 const router = useRouter()
@@ -80,7 +81,7 @@ onMounted(async () => {
       <article v-for="event in events" :key="event.id"
                data-browse-card
                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img :src="event.bannerImageUrl || '/images/marketplace-fallback.jpg'" :alt="event.title" class="h-52 w-full object-cover">
+         <img :src="event.bannerImageUrl || fallbackImage" :alt="event.title" class="h-52 w-full object-cover">
         <div class="p-6">
           <p class="text-xs font-bold uppercase tracking-wider text-primary">{{ event.categoryName || 'Market' }}</p>
           <h2 class="mt-2 text-2xl font-bold text-navy">{{ event.title }}</h2>

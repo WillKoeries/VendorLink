@@ -1,10 +1,11 @@
 <script setup>
 import {ref} from 'vue'
-import {useRouter} from 'vue-router'
+import {useRoute, useRouter} from 'vue-router'
 import {useAuth} from '@/composables/useAuth'
 import SmoothInput from '@/components/ui/SmoothInput.vue'
 
 const router = useRouter()
+const route = useRoute()
 const {login} = useAuth()
 
 const email = ref('')
@@ -21,11 +22,10 @@ const handleSubmit = async () => {
   isLoading.value = true
   try {
     const user = await login({email: email.value, password: password.value})
-    if (user.role === 'ORGANIZER') {
-      router.push('/organizer-dashboard')
-    } else {
-      router.push('/vendor-dashboard')
-    }
+    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') && !route.query.redirect.startsWith('//')
+      ? route.query.redirect
+      : user.role === 'VENDOR' ? '/vendor-dashboard' : '/organizer-dashboard'
+    await router.push(redirect)
   } catch (err) {
     // Error feedback handled by Axios interceptor
   } finally {

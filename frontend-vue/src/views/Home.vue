@@ -3,6 +3,7 @@ import {nextTick, onMounted, ref} from 'vue'
 import {useRouter} from 'vue-router'
 import api from '@/services/api'
 import {ElMessage} from 'element-plus'
+import fallbackImage from '@/assets/hero.png'
 import {
   MOTION_DURATION,
   MOTION_EASE,
@@ -120,7 +121,7 @@ onMounted(() => {
         <article v-for="event in events" :key="event.id"
                  data-event-card
                  class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <img :src="event.bannerImageUrl || '/images/marketplace-fallback.jpg'" :alt="event.title"
+           <img :src="event.bannerImageUrl || fallbackImage" :alt="event.title"
                class="h-48 w-full object-cover">
           <div class="p-5">
             <p class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">{{ event.categoryName || 'Market' }}</p>

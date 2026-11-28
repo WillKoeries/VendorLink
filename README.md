@@ -9,9 +9,8 @@
   <img src="https://img.shields.io/badge/Spring_Boot-3.3.4-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/PostgreSQL-15-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/PayFast-Integrated-009688?style=for-the-badge&logo=cashapp&logoColor=white" alt="PayFast" />
 </p>
@@ -30,9 +29,8 @@ VendorLink is a full-stack platform designed to connect vendors with organizers 
 | Language | Purpose | Badge |
 |---|---|---|
 | **Java 17** | Backend business logic, REST APIs, and security services | ![Java](https://img.shields.io/badge/Java_17-ED8B00?style=flat-square&logo=openjdk&logoColor=white) |
-| **JavaScript (ES6+)** | Frontend interactivity, modular services, dynamic state handling | ![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| **HTML5** | Semantic structure, accessible markup, forms, and dialogs | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) |
-| **CSS3** | Modern styling, responsive layouts, variables, and UI states | ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) |
+| **JavaScript (ES6+)** | Vue 3 client components, routing, and API integration | ![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| **HTML5 / CSS3** | Vue application shell and responsive styles | ![HTML5](https://img.shields.io/badge/HTML5%20%2F%20CSS3-1572B6?style=flat-square&logo=html5&logoColor=white) |
 | **SQL** | Relational schemas, queries, and constraints on PostgreSQL | ![SQL](https://img.shields.io/badge/SQL-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) |
 
 ### ⚙️ Backend & Frameworks
@@ -43,9 +41,9 @@ VendorLink is a full-stack platform designed to connect vendors with organizers 
 * ![Apache Maven](https://img.shields.io/badge/Apache_Maven-C71A36?style=flat-square&logo=apache-maven&logoColor=white) **Maven**: Dependency management and multi-stage container build automation.
 
 ### 🎨 Frontend & UI
-* ![Vanilla Web](https://img.shields.io/badge/Vanilla_Web-HTML5%20%7C%20CSS3%20%7C%20JS-blue?style=flat-square) **Zero-Build Architecture**: Pure HTML5, CSS3, and ES6 JavaScript modules with no heavy bundler overhead.
-* **Component Design System**: Reusable cards, navigation, modals, toasts, empty/loading states, and status badges.
-* **Dual Run Mode**: Immediate demo mode with mock data plus live API/Supabase integration hooks.
+* **Vue 3 + Vite**: Component-based single-page application with Vue Router and an optimized production build.
+* **Tailwind CSS + Element Plus**: Responsive styling, accessible controls, and reusable UI components.
+* **API Integration**: Axios services connect to the Spring Boot API, with JWT authentication and PayFast checkout.
 
 ### 🗄️ Database & Cloud Infrastructure
 * ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?style=flat-square&logo=postgresql&logoColor=white) **PostgreSQL**: Robust ACID-compliant relational persistence.
@@ -95,15 +93,10 @@ VendorLink/
 │   ├── pom.xml                 # Maven dependencies
 │   └── .env.example            # Environment configuration template
 │
-├── Frontend/                   # Pure HTML/CSS/JavaScript client
-│   ├── index.html              # Landing page
-│   ├── browse-events.html      # Event catalog and filters
-│   ├── event-details.html      # Event info & vendor application form
-│   ├── vendor-dashboard.html   # Vendor stall applications & profile
-│   ├── organizer-dashboard.html# Event creation, vendor review & management
-│   ├── pricing.html            # Subscription plans & PayFast checkout
-│   ├── css/                    # Shared styles & per-page design
-│   └── js/                     # Services, models, UI helpers & page scripts
+├── frontend-vue/               # Primary Vue 3 + Vite client
+│   ├── src/views/              # Home, events, auth, dashboards, pricing, payments
+│   └── src/services/           # Spring API client
+├── Frontend/                   # Legacy HTML/CSS/JS source retained for reference
 │
 └── README.md                   # Project documentation
 ```
@@ -114,8 +107,8 @@ VendorLink/
 
 ### Prerequisites
 * **Java 17 JDK** (Eclipse Temurin or OpenJDK recommended)
+* **Node.js 22+** and npm
 * **Maven 3.8+** (or use the included `./mvnw` wrapper)
-* **VS Code** with Live Server extension (or any local static file server)
 * **PostgreSQL** or a **Supabase** account
 
 ### 1. Setting up the Backend
@@ -133,17 +126,22 @@ VendorLink/
    ```
    The API will be available at `http://localhost:8080`.
 
-### 2. Setting up the Frontend
-1. Open the `Frontend` folder in VS Code.
-2. Right-click `index.html` and click **Open with Live Server** (or serve via any static web server at `http://localhost:5500`).
-3. The frontend includes a **Demo Mode** banner by default, letting you test all vendor and organizer workflows immediately with mock data.
+### 2. Running the Vue frontend locally
+1. Open a second terminal and enter `frontend-vue`.
+2. Install dependencies with `npm ci`.
+3. Start the development server with `npm run dev` and open `http://localhost:5173`.
 
-#### Demo Test Accounts
-| Role | Email | Target Dashboard |
-|---|---|---|
-| **Vendor** | `vendor@demo.vendorlink.co.za` | `vendor-dashboard.html` |
-| **Organizer** | `organizer@demo.vendorlink.co.za` | `organizer-dashboard.html` |
-| **Admin** | `admin@demo.vendorlink.co.za` | `organizer-dashboard.html` (All events view) |
+Vite proxies `/api` to `http://localhost:8080`. For a separately hosted API, set `VITE_API_URL` to its `/api` URL before building.
+
+### 3. Building the production application
+The production Docker build packages the Vue output into Spring Boot and serves both from the same origin. Run the build from the repository root:
+
+```bash
+docker build -f Backend/Dockerfile -t vendorlink .
+docker run --env-file Backend/.env -p 8080:8080 vendorlink
+```
+
+For Render, use the repository root as the Docker build context and `Backend/Dockerfile` as the Dockerfile path. Legacy `Frontend/` source is not included in the production image.
 
 ---
 

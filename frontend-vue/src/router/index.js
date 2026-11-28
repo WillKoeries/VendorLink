@@ -1,36 +1,28 @@
 import {createRouter, createWebHistory} from 'vue-router'
 
-import Home from '@/views/Home.vue'
-import Browse from '@/views/Browse.vue'
-import EventDetails from '@/views/EventDetails.vue'
-import Pricing from '@/views/Pricing.vue'
-import About from '@/views/About.vue'
-import Login from '@/views/Login.vue'
-import Register from '@/views/Register.vue'
-import VendorDashboard from '@/views/VendorDashboard.vue'
-import OrganizerDashboard from '@/views/OrganizerDashboard.vue'
 import {token, user} from '@/stores/auth'
 
 const routes = [
-    {path: '/', name: 'Home', component: Home},
-    {path: '/browse', name: 'Browse', component: Browse},
-    {path: '/event/:id', name: 'EventDetails', component: EventDetails, props: true},
-    {path: '/pricing', name: 'Pricing', component: Pricing},
-    {path: '/about', name: 'About', component: About},
-    {path: '/login', name: 'Login', component: Login},
-    {path: '/register', name: 'Register', component: Register},
+    {path: '/', name: 'Home', component: () => import('@/views/Home.vue')},
+    {path: '/browse', name: 'Browse', component: () => import('@/views/Browse.vue')},
+    {path: '/event/:id', name: 'EventDetails', component: () => import('@/views/EventDetails.vue'), props: true},
+    {path: '/pricing', name: 'Pricing', component: () => import('@/views/Pricing.vue')},
+    {path: '/about', name: 'About', component: () => import('@/views/About.vue')},
+    {path: '/login', name: 'Login', component: () => import('@/views/Login.vue')},
+    {path: '/register', name: 'Register', component: () => import('@/views/Register.vue')},
+    {path: '/payment-status', name: 'PaymentStatus', component: () => import('@/views/PaymentStatus.vue')},
 
     // Protected Routes
     {
         path: '/vendor-dashboard',
         name: 'VendorDashboard',
-        component: VendorDashboard,
+        component: () => import('@/views/VendorDashboard.vue'),
         meta: {requiresAuth: true, role: 'VENDOR'}
     },
     {
         path: '/organizer-dashboard',
         name: 'OrganizerDashboard',
-        component: OrganizerDashboard,
+        component: () => import('@/views/OrganizerDashboard.vue'),
         meta: {requiresAuth: true, role: 'ORGANIZER'}
     }
 ]
@@ -49,7 +41,7 @@ router.beforeEach((to) => {
     if (to.meta.requiresAuth && !token.value) {
         return {name: 'Login', query: {redirect: to.fullPath}}
     }
-    if (to.meta.requiresAuth && to.meta.role && user.value?.role !== to.meta.role) {
+    if (to.meta.requiresAuth && to.meta.role && user.value?.role !== to.meta.role && user.value?.role !== 'ADMIN') {
         return {name: 'Home'}
     } else {
         return true
